@@ -80,7 +80,7 @@ export default function Home() {
               <ul className="details">
                 <li><b>Email:</b> info@yourdomain.com</li>
                 <li><b>Phone / WhatsApp:</b> +265 000 000 000</li>
-                <li><b>Office:</b> Your address, Malawi</li>
+                <li><b>Office:</b>address, Malawi</li>
               </ul>
             </div>
             <ContactForm />
