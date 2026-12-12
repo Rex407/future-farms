@@ -1,0 +1,12 @@
+// Edit your services here
+export const SERVICES = [
+{icon:"🌱",title:"Agricultural Extension and Advisory Services",items:["Crop production advisory","Livestock production advisory","Good Agricultural Practices (GAP)","Integrated Pest Management (IPM)","Climate-smart agriculture","Conservation agriculture","Horticulture and fruit production","Irrigation and water management"]},
+{icon:"📈",title:"Agribusiness Development and Management",items:["Agribusiness development and advisory","Agricultural business plan development","Farm business management","Financial and investment planning","Agricultural value chain development","Market linkages and market research","Farm enterprise development"]},
+{icon:"📊",title:"Agricultural Research, Surveys and Data Collection",items:["Baseline surveys","Endline surveys","Mid-term evaluations","Agricultural household surveys","Farmer needs assessments","Market and value chain assessments","Project monitoring and evaluation","Impact assessments","Digital data collection (KoboToolbox, ODK and other platforms)","Data cleaning, analysis, interpretation and report writing","GIS and field mapping where applicable"]},
+{icon:"🤝",title:"Cooperative Development and Management",items:["Cooperative formation and registration support","Cooperative governance and leadership training","Cooperative business development","Financial management and record keeping","Cooperative capacity building","Market-oriented cooperative development"]},
+{icon:"🎓",title:"Agricultural Training and Capacity Building",items:["Farmer training","Training of Trainers (ToT)","Extension worker capacity building","Agribusiness training","Farmer organisation development","Climate-smart agriculture training"]},
+{icon:"📝",title:"Agricultural Project Design and Implementation",items:["Project proposal development","Agricultural project planning","Project implementation support"]},
+{icon:"🔍",title:"Monitoring, Evaluation, Accountability and Learning (MEAL)",items:["MEAL system design and support","Agricultural programme management","Technical field supervision"]},
+{icon:"🛒",title:"Agricultural Market Linkages and Value Chain Development",items:["Farmer-buyer linkages","Agricultural market assessments","Commodity marketing strategies","Contract farming facilitation","Agricultural value chain analysis"]},
+{icon:"🌳",title:"Agroforestry and Environmental Management",items:["Agroforestry development","Tree-based farming systems","Soil and water conservation","Sustainable land management","Climate resilience interventions"]}
+];
