@@ -1,9 +1,12 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Future Farms Agriculture Consultancy",
+  title: "Future Farms | Agriculture Consultancy",
   description:
-    "Agricultural advisory, agribusiness development, research and surveys, cooperative development, training and MEAL services.",
+    "Practical agricultural advisory, research, agribusiness development, training and MEAL services across Malawi.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }) {
