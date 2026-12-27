@@ -15,6 +15,9 @@ export default function TrainingPage() {
         description="Practical learning for farmers, cooperatives and extension teams—designed to strengthen knowledge and confidence."
         image="/farmers.jpg"
         imageAlt="Hands tending young plants in a field"
+        titleKey="trainingTitle"
+        descriptionKey="trainingDescription"
+        imageKey="training"
         sections={[
           {
             title: "Farmer learning",

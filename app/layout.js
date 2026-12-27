@@ -1,4 +1,5 @@
 import "./globals.css";
+import { SiteContentProvider } from "../components/SiteContentProvider";
 
 export const metadata = {
   title: "Future Farms | Agriculture Consultancy",
@@ -20,7 +21,9 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteContentProvider>{children}</SiteContentProvider>
+      </body>
     </html>
   );
 }

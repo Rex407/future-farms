@@ -1,17 +1,22 @@
-import Link from "next/link";
+"use client";
 
-export default function DetailPage({ eyebrow, title, description, image, imageAlt, sections }) {
+import Link from "next/link";
+import { useSiteContent } from "./SiteContentProvider";
+
+export default function DetailPage({ eyebrow, title, description, image, imageAlt, sections, titleKey, descriptionKey, imageKey }) {
+  const { content } = useSiteContent();
+
   return (
     <>
       <section className="detail-hero">
         <div className="wrap detail-hero-grid">
           <div>
             <p className="eyebrow"><span /> {eyebrow}</p>
-            <h1>{title}</h1>
-            <p className="detail-lede">{description}</p>
+            <h1>{content.copy[titleKey] || title}</h1>
+            <p className="detail-lede">{content.copy[descriptionKey] || description}</p>
             <Link className="btn" href="/contact">Discuss your project <span aria-hidden="true">→</span></Link>
           </div>
-          <img src={image} alt={imageAlt} />
+          <img src={content.images[imageKey] || image} alt={imageAlt} />
         </div>
       </section>
       <section className="detail-content">

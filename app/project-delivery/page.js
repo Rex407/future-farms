@@ -15,6 +15,9 @@ export default function ProjectDeliveryPage() {
         description="Agricultural programme design and implementation support, from early planning through field delivery and learning."
         image="/partners.jpg"
         imageAlt="Project team collaborating around a table"
+        titleKey="projectDeliveryTitle"
+        descriptionKey="projectDeliveryDescription"
+        imageKey="projectDelivery"
         sections={[
           {
             title: "Design and planning",

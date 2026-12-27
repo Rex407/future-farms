@@ -15,6 +15,9 @@ export default function ResearchPage() {
         description="Research, surveys and data services that help programmes understand needs, track progress and learn what works."
         image="/about-farm.jpg"
         imageAlt="Fresh produce collected from agricultural fields"
+        titleKey="researchTitle"
+        descriptionKey="researchDescription"
+        imageKey="research"
         sections={[
           {
             title: "Surveys and assessments",

@@ -1,15 +1,17 @@
+"use client";
+
+import { Fragment } from "react";
 import Link from "next/link";
 import Header from "../components/Header";
 import Services from "../components/Services";
 import ContactForm from "../components/ContactForm";
-
-// Deterministic heights so server and client render the same markup
-const rows = Array.from({ length: 28 }, (_, i) => ({
-  h: 45 + Math.abs(Math.sin(i * 12.9898) * 55),
-  d: i * 0.03,
-}));
+import { useSiteContent } from "../components/SiteContentProvider";
 
 export default function Home() {
+  const { content } = useSiteContent();
+  const heroTitle = content.copy.homeHeroTitle.split("\n");
+  const aboutParagraphs = content.copy.aboutDescription.split("\n").filter(Boolean);
+
   return (
     <>
       <Header />
@@ -19,10 +21,16 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <p className="eyebrow"><span /> Agriculture consultancy</p>
-              <h1>Better decisions.<br /><em>Stronger harvests.</em></h1>
+              <h1>
+                {heroTitle.map((line, index) => (
+                  <Fragment key={`${index}-${line}`}>
+                    {index > 0 && <br />}
+                    {index === 1 ? <em>{line}</em> : line}
+                  </Fragment>
+                ))}
+              </h1>
               <p className="hero-lede">
-                Practical expertise that connects farms, organisations and communities
-                to resilient growth—from field planning to market opportunity.
+                {content.copy.homeHeroDescription}
               </p>
               <div className="cta">
                 <Link className="btn" href="/contact">Request a consultation <span aria-hidden="true">→</span></Link>
@@ -30,7 +38,7 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-visual" aria-label="Stylised agricultural field">
-              <img src="/hero-farm.jpg" alt="Agricultural field in warm evening light" />
+              <img src={content.images.homeHero} alt="Agricultural field in warm evening light" />
               <div className="hero-card">
                 <span>Our approach</span>
                 <strong>Grounded in evidence.<br />Built for impact.</strong>
@@ -53,23 +61,15 @@ export default function Home() {
           <div className="wrap about">
             <div className="about-heading">
               <p className="section-kicker">About Future Farms</p>
-              <h2>From understanding the field to strengthening the system.</h2>
+              <h2>{content.copy.aboutHeading}</h2>
             </div>
             <div className="about-copy">
-              <p>
-                We help agricultural projects and enterprises move from plan to results. Our work covers
-                everything from crop and livestock advice on the farm to surveys, evaluations and market
-                linkages for large programmes.
-              </p>
-              <p>
-                Every engagement combines local understanding, technical rigour and practical delivery—
-                so recommendations are useful, workable and ready for implementation.
-              </p>
+              {aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <Link className="about-more-link" href="/about">More about Future Farms <span aria-hidden="true">→</span></Link>
             </div>
           </div>
           <div className="wrap about-image-wrap">
-            <img src="/about-farm.jpg" alt="Farmers and crops in productive agricultural fields" />
+            <img src={content.images.about} alt="Farmers and crops in productive agricultural fields" />
             <div className="image-caption"><span>Local knowledge</span><b> + practical expertise</b></div>
           </div>
           <div className="wrap principles">
@@ -122,10 +122,10 @@ export default function Home() {
             <p className="section-kicker">Who we work with</p>
             <h2 className="sec-title">Partners for practical progress.</h2>
             <div className="serve">
-              <article><img src="/farmers.jpg" alt="Farmers working together in a field" /><div><span>01</span><h3>Farmers & cooperatives</h3><p>Advice, training and business support to build stronger enterprises.</p></div></article>
-              <article><img src="/partners.jpg" alt="NGO and project partners in discussion" /><div><span>02</span><h3>NGOs & donors</h3><p>Baselines, evaluations, project design and MEAL for funded programmes.</p></div></article>
-              <article><img src="/institutions.jpg" alt="Institutional team collaborating" /><div><span>03</span><h3>Government & institutions</h3><p>Extension capacity building, surveys and programme supervision.</p></div></article>
-              <article><img src="/agribusiness.jpg" alt="Agricultural enterprise and cultivated land" /><div><span>04</span><h3>Agribusinesses</h3><p>Business plans, value chain development and market opportunities.</p></div></article>
+              <article><img src={content.images.farmers} alt="Farmers working together in a field" /><div><span>01</span><h3>Farmers & cooperatives</h3><p>Advice, training and business support to build stronger enterprises.</p></div></article>
+              <article><img src={content.images.ngoPartners} alt="NGO and project partners in discussion" /><div><span>02</span><h3>NGOs & donors</h3><p>Baselines, evaluations, project design and MEAL for funded programmes.</p></div></article>
+              <article><img src={content.images.institutions} alt="Institutional team collaborating" /><div><span>03</span><h3>Government & institutions</h3><p>Extension capacity building, surveys and programme supervision.</p></div></article>
+              <article><img src={content.images.agribusiness} alt="Agricultural enterprise and cultivated land" /><div><span>04</span><h3>Agribusinesses</h3><p>Business plans, value chain development and market opportunities.</p></div></article>
             </div>
           </div>
         </section>
@@ -133,12 +133,12 @@ export default function Home() {
         <section id="contact" className="contact">
           <div className="wrap grid">
             <div>
-              <h2 className="sec-title">Request a consultation</h2>
-              <p>Tell us about your project and we will reply with how we can help.</p>
+              <h2 className="sec-title">{content.copy.contactTitle}</h2>
+              <p>{content.copy.contactDescription}</p>
               <ul className="details">
-                <li><b>Email:</b> info@yourdomain.com</li>
-                <li><b>Phone / WhatsApp:</b> +265 000 000 000</li>
-                <li><b>Office:</b>address, Malawi</li>
+                <li><b>Email:</b> {content.contact.email}</li>
+                <li><b>Phone / WhatsApp:</b> {content.contact.phone}</li>
+                <li><b>Office:</b> {content.contact.office}</li>
               </ul>
             </div>
             <ContactForm />
@@ -150,6 +150,7 @@ export default function Home() {
         <div className="wrap">
           <span>&copy; {new Date().getFullYear()} Future Farms Agriculture Consultancy</span>
           <span>Malawi</span>
+          <Link className="footer-admin-link" href="/admin">Admin</Link>
         </div>
       </footer>
       <a className="wa" href="https://wa.me/265000000000" target="_blank" rel="noopener noreferrer">WhatsApp us</a>

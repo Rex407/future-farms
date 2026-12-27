@@ -15,6 +15,9 @@ export default function AdvisoryPage() {
         description="Technical and business advice to help farmers, cooperatives and agricultural enterprises make informed decisions."
         image="/hero-farm.jpg"
         imageAlt="Cultivated field in warm evening light"
+        titleKey="advisoryTitle"
+        descriptionKey="advisoryDescription"
+        imageKey="advisory"
         sections={[
           {
             title: "Farm production",
