@@ -3,12 +3,26 @@
 import Link from "next/link";
 import { useSiteContent } from "./SiteContentProvider";
 
-export default function DetailPage({ eyebrow, title, description, image, imageAlt, sections, titleKey, descriptionKey, imageKey }) {
+export default function DetailPage({
+  eyebrow,
+  title,
+  description,
+  image,
+  imageAlt,
+  sections,
+  titleKey,
+  descriptionKey,
+  imageKey,
+  galleryKey,
+  galleryTitle,
+  galleryDescription,
+}) {
   const { content } = useSiteContent();
+  const galleryImages = (content.galleries?.[galleryKey] || []).filter((item) => item.src);
 
   return (
     <>
-      <section className="detail-hero">
+      <section className={`detail-hero detail-hero-${galleryKey}`}>
         <div className="wrap detail-hero-grid">
           <div>
             <p className="eyebrow"><span /> {eyebrow}</p>
@@ -36,6 +50,28 @@ export default function DetailPage({ eyebrow, title, description, image, imageAl
           </div>
         </div>
       </section>
+      {galleryImages.length > 0 && (
+        <section className={`field-gallery gallery-${galleryKey}`}>
+          <div className="wrap">
+            <div className="gallery-heading">
+              <p className="section-kicker">On the ground</p>
+              <h2>{galleryTitle}</h2>
+              <p>{galleryDescription}</p>
+            </div>
+            <div className="field-gallery-grid">
+              {galleryImages.map((item, index) => (
+                <figure className="field-gallery-photo" key={`${item.src}-${index}`}>
+                  <img src={item.src} alt={item.alt || `${eyebrow} photo ${index + 1}`} loading="lazy" />
+                  <figcaption>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {item.caption || eyebrow}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <section className="detail-cta">
         <div className="wrap detail-cta-inner">
           <div>

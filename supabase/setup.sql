@@ -77,6 +77,12 @@ values (
       "institutions": "/institutions.jpg",
       "agribusiness": "/agribusiness.jpg"
     },
+    "galleries": {
+      "advisory": [],
+      "research": [],
+      "training": [],
+      "projectDelivery": []
+    },
     "copy": {
       "homeHeroTitle": "Better decisions.\nStronger harvests.",
       "homeHeroDescription": "Practical expertise that connects farms, organisations and communities to resilient growth—from field planning to market opportunity.",

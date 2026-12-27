@@ -225,6 +225,36 @@ nav a:not(.nav-contact):hover{color:var(--lime)}
 .detail-section-grid ul{list-style:none;padding:0;margin-top:1rem}
 .detail-section-grid li{position:relative;padding:.35rem 0 .35rem 1rem;color:var(--muted);font-size:.92rem}
 .detail-section-grid li:before{content:"";position:absolute;left:0;top:.93em;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.detail-hero-advisory{--page-accent:#b9d56b}
+.detail-hero-research{--page-accent:#f1b84b}
+.detail-hero-training{--page-accent:#d5dc8c}
+.detail-hero-projectDelivery{--page-accent:#c9d4a0}
+.detail-hero-grid>div{position:relative}
+.detail-hero-grid>div:after{content:"";display:block;width:52px;height:4px;margin-top:1.75rem;background:var(--page-accent,var(--lime))}
+.detail-hero-grid>img{box-shadow:0 20px 55px #071a1033}
+.field-gallery{padding:6rem 0;background:var(--cream)}
+.gallery-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:3rem;margin-bottom:2.4rem}
+.gallery-heading .section-kicker{grid-column:1/-1;margin-bottom:1rem}
+.gallery-heading h2{max-width:14ch;font-size:clamp(2.2rem,4vw,3.8rem)}
+.gallery-heading>p:last-child{max-width:28rem;justify-self:end;color:var(--muted)}
+.field-gallery-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}
+.field-gallery-photo{position:relative;grid-column:span 4;aspect-ratio:1.12;overflow:hidden;border-radius:7px;background:#dce2d4}
+.field-gallery-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.field-gallery-photo:hover img{transform:scale(1.035)}
+.field-gallery-photo figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.55rem;min-height:36px;padding:.45rem .7rem;border-radius:3px;background:#10281cdb;color:#fff;font-family:var(--head);font-size:.8rem}
+.field-gallery-photo figcaption span{color:var(--page-accent,var(--lime));font-size:.7rem;font-weight:800;letter-spacing:.08em}
+.field-gallery-photo:nth-child(6n+1){grid-column:span 7;aspect-ratio:1.75}
+.field-gallery-photo:nth-child(6n+2){grid-column:span 5;aspect-ratio:1.25}
+.field-gallery-photo:nth-child(6n+3),
+.field-gallery-photo:nth-child(6n+4),
+.field-gallery-photo:nth-child(6n+5){grid-column:span 4;aspect-ratio:1.12}
+.field-gallery-photo:nth-child(6n){grid-column:span 5;aspect-ratio:1.35}
+.field-gallery-photo:only-child{grid-column:2/span 10;aspect-ratio:2}
+.field-gallery-photo:nth-child(3):last-child{grid-column:span 6;aspect-ratio:1.4}
+.gallery-advisory{--page-accent:#557b3e;background:#f0f3e8}
+.gallery-research{--page-accent:#9a7625;background:#f4f1e8}
+.gallery-training{--page-accent:#6d8445;background:#edf2e8}
+.gallery-projectDelivery{--page-accent:#6c7751;background:#f3f0e5}
 .detail-cta{padding:4.5rem 0;background:var(--green);color:#fff}
 .detail-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .detail-cta .section-kicker{margin-bottom:1rem}
@@ -248,6 +278,15 @@ nav a:not(.nav-contact):hover{color:var(--lime)}
   .detail-hero-grid>img{height:280px;border-radius:120px 120px 6px 6px}
   .detail-content{padding:4.5rem 0}
   .detail-section-grid,.about-detail-cards{grid-template-columns:1fr}
+  .field-gallery{padding:4.5rem 0}
+  .gallery-heading{grid-template-columns:1fr;gap:.8rem}
+  .gallery-heading .section-kicker{grid-column:auto}
+  .gallery-heading>p:last-child{justify-self:start}
+  .field-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .field-gallery-photo,.field-gallery-photo:nth-child(n){grid-column:span 1;aspect-ratio:.9}
+  .field-gallery-photo:first-child,.field-gallery-photo:nth-child(5n){grid-column:span 2;aspect-ratio:1.6}
+  .field-gallery-photo:only-child{grid-column:span 2;aspect-ratio:1.4}
+  .field-gallery-photo:nth-child(3):last-child{grid-column:span 2;aspect-ratio:1.4}
   .detail-cta-inner{align-items:flex-start;flex-direction:column}
   .about-link-row{align-items:flex-start;flex-direction:column}
 }
@@ -297,9 +336,17 @@ body:has(.admin-page) header{background:var(--forest)}
 .admin-tabs button{padding:.75rem 1rem;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-family:var(--head);font-weight:700;cursor:pointer}
 .admin-tabs button.active{border-color:var(--green);color:var(--forest)}
 .admin-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.gallery-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .admin-card{display:grid;align-content:start;gap:.8rem;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:6px;font-family:var(--head);font-size:.9rem;font-weight:700}
 .image-admin-card h2{font-size:1rem}
 .image-admin-card img{width:100%;height:150px;object-fit:cover;border-radius:4px;background:var(--cream)}
+.gallery-upload-placeholder{height:150px;display:grid;place-items:center;border:1px dashed #b8c5b0;border-radius:4px;background:var(--cream);color:var(--muted);font-family:var(--body);font-weight:400}
+.gallery-admin-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.25rem 0}
+.gallery-admin-nav button{padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-family:var(--head);font-weight:700;cursor:pointer}
+.gallery-admin-nav button.active{border-color:var(--forest);background:var(--forest);color:#fff}
+.admin-gallery-hint{margin-bottom:1rem;color:var(--muted);font-size:.9rem}
+.gallery-meta-label{font-size:.78rem}
+.gallery-meta-label input{font-size:.9rem;font-weight:400}
 .upload-control{position:relative;overflow:hidden;padding:.65rem .75rem;border:1px solid var(--line);border-radius:3px;text-align:center;cursor:pointer}
 .upload-control:hover{border-color:var(--green);color:var(--green)}
 .upload-control input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -322,6 +369,7 @@ body:has(.admin-page) header{background:var(--forest)}
 @media(max-width:760px){
   .admin-page{padding:7rem 0 3rem}
   .admin-card-grid,.copy-admin-grid{grid-template-columns:1fr}
+  .gallery-admin-grid{grid-template-columns:1fr}
   .admin-save-row{align-items:stretch;flex-direction:column}
   .admin-save-row .btn{justify-content:center}
   .admin-heading{align-items:flex-start}

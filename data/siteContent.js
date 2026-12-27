@@ -31,6 +31,15 @@ export const COPY_FIELDS = [
   { key: "contactDescription", label: "Consultation introduction", multiline: true },
 ];
 
+export const GALLERY_FIELDS = [
+  { key: "advisory", label: "Advisory", route: "/advisory" },
+  { key: "research", label: "Research", route: "/research" },
+  { key: "training", label: "Training", route: "/training" },
+  { key: "projectDelivery", label: "Project delivery", route: "/project-delivery" },
+];
+
+const emptyGallery = () => Array.from({ length: 10 }, () => ({ src: "", alt: "", caption: "" }));
+
 export const DEFAULT_SITE_CONTENT = {
   images: {
     homeHero: "/hero-farm.jpg",
@@ -44,6 +53,12 @@ export const DEFAULT_SITE_CONTENT = {
     ngoPartners: "/partners.jpg",
     institutions: "/institutions.jpg",
     agribusiness: "/agribusiness.jpg",
+  },
+  galleries: {
+    advisory: emptyGallery(),
+    research: emptyGallery(),
+    training: emptyGallery(),
+    projectDelivery: emptyGallery(),
   },
   copy: {
     homeHeroTitle: "Better decisions.\nStronger harvests.",

@@ -18,6 +18,9 @@ export default function ResearchPage() {
         titleKey="researchTitle"
         descriptionKey="researchDescription"
         imageKey="research"
+        galleryKey="research"
+        galleryTitle="Evidence starts with listening."
+        galleryDescription="Field observations and local perspectives help turn research into useful insight."
         sections={[
           {
             title: "Surveys and assessments",

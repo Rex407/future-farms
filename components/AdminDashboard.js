@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useSiteContent } from "./SiteContentProvider";
-import { COPY_FIELDS, IMAGE_FIELDS } from "../data/siteContent";
+import { COPY_FIELDS, GALLERY_FIELDS, IMAGE_FIELDS } from "../data/siteContent";
 import { SERVICES } from "../data/services";
 import { getSupabase } from "../lib/supabase";
 
-const tabs = ["Images", "Page text", "Services", "Contact details"];
+const tabs = ["Images", "Page galleries", "Page text", "Services", "Contact details"];
 
 export default function AdminDashboard() {
   const supabase = getSupabase();
@@ -14,6 +14,7 @@ export default function AdminDashboard() {
   const [user, setUser] = useState(null);
   const [draft, setDraft] = useState(content);
   const [tab, setTab] = useState(tabs[0]);
+  const [galleryPage, setGalleryPage] = useState(GALLERY_FIELDS[0].key);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState("");
@@ -105,6 +106,61 @@ export default function AdminDashboard() {
       return;
     }
 
+    async function uploadGalleryImage(page, slot, file) {
+      if (!supabase || !file) return;
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(file.type)) {
+        setError("Choose a JPG, PNG, or WebP image.");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setError("Image must be 10 MB or smaller.");
+        return;
+      }
+
+      const uploadKey = `${page}-${slot}`;
+      setUploading(uploadKey);
+      setError("");
+      setNotice("");
+      try {
+        const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+        const path = `${page}/gallery-${slot + 1}/${crypto.randomUUID()}.${extension}`;
+        const { data, error: uploadError } = await supabase.storage
+          .from("future-farms")
+          .upload(path, file, { contentType: file.type, upsert: false });
+        if (uploadError) throw uploadError;
+
+        const { data: publicData } = supabase.storage.from("future-farms").getPublicUrl(data.path);
+        setDraft((current) => ({
+          ...current,
+          galleries: {
+            ...current.galleries,
+            [page]: current.galleries[page].map((image, index) =>
+              index === slot ? { ...image, src: publicData.publicUrl } : image,
+            ),
+          },
+        }));
+        setNotice("Gallery image uploaded. Save changes to publish it on the website.");
+      } catch (uploadError) {
+        setError(uploadError.message || "Unable to upload this image. Check your connection and try again.");
+      } finally {
+        setUploading("");
+      }
+    }
+
+    function updateGalleryImage(page, slot, key, value) {
+      setDraft((current) => ({
+        ...current,
+        galleries: {
+          ...current.galleries,
+          [page]: current.galleries[page].map((image, index) =>
+            index === slot ? { ...image, [key]: value } : image,
+          ),
+        },
+      }));
+      setNotice("");
+    }
+
     setUploading(key);
     setError("");
     setNotice("");
@@ -145,6 +201,15 @@ export default function AdminDashboard() {
         ...content,
         ...data.content,
         images: { ...content.images, ...data.content.images },
+        galleries: Object.fromEntries(
+          Object.keys(content.galleries).map((key) => [
+            key,
+            content.galleries[key].map((image, index) => ({
+              ...image,
+              ...(data.content.galleries?.[key]?.[index] || {}),
+            })),
+          ]),
+        ),
         copy: { ...content.copy, ...data.content.copy },
         serviceDescriptions: { ...content.serviceDescriptions, ...data.content.serviceDescriptions },
         contact: { ...content.contact, ...data.content.contact },
@@ -222,6 +287,60 @@ export default function AdminDashboard() {
                 </article>
               ))}
             </div>
+          )}
+
+          {tab === "Page galleries" && (
+            <>
+              <div className="gallery-admin-nav" role="tablist" aria-label="Choose gallery page">
+                {GALLERY_FIELDS.map(({ key, label }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={galleryPage === key}
+                    className={galleryPage === key ? "active" : ""}
+                    onClick={() => setGalleryPage(key)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="admin-gallery-hint">Add up to 10 photos to this page. JPG, PNG, or WebP; maximum 10 MB each. Add alt text for accessibility and an optional caption.</p>
+              <div className="admin-card-grid gallery-admin-grid">
+                {draft.galleries[galleryPage].map((image, index) => {
+                  const uploadKey = `${galleryPage}-${index}`;
+                  return (
+                    <article className="admin-card image-admin-card" key={uploadKey}>
+                      <h2>Photo {index + 1}</h2>
+                      {image.src ? (
+                        <img src={image.src} alt={image.alt || `Gallery photo ${index + 1} preview`} />
+                      ) : (
+                        <div className="gallery-upload-placeholder">Image slot {index + 1}</div>
+                      )}
+                      <label className="upload-control">
+                        <span>{uploading === uploadKey ? "Uploading…" : image.src ? "Replace photo" : "Choose photo"}</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          disabled={Boolean(uploading)}
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            if (file) uploadGalleryImage(galleryPage, index, file);
+                            event.target.value = "";
+                          }}
+                        />
+                      </label>
+                      <label className="gallery-meta-label">Alt text
+                        <input value={image.alt} maxLength={180} placeholder="Describe the photo" onChange={(event) => updateGalleryImage(galleryPage, index, "alt", event.target.value)} />
+                      </label>
+                      <label className="gallery-meta-label">Caption
+                        <input value={image.caption} maxLength={100} placeholder="Optional caption" onChange={(event) => updateGalleryImage(galleryPage, index, "caption", event.target.value)} />
+                      </label>
+                    </article>
+                  );
+                })}
+              </div>
+            </>
           )}
 
           {tab === "Page text" && (

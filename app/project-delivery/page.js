@@ -18,6 +18,9 @@ export default function ProjectDeliveryPage() {
         titleKey="projectDeliveryTitle"
         descriptionKey="projectDeliveryDescription"
         imageKey="projectDelivery"
+        galleryKey="projectDelivery"
+        galleryTitle="Progress is built together."
+        galleryDescription="Show the collaboration, coordination and on-the-ground work behind each programme."
         sections={[
           {
             title: "Design and planning",

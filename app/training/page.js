@@ -18,6 +18,9 @@ export default function TrainingPage() {
         titleKey="trainingTitle"
         descriptionKey="trainingDescription"
         imageKey="training"
+        galleryKey="training"
+        galleryTitle="Learning grows through practice."
+        galleryDescription="Capture hands-on learning, shared knowledge and skills in action."
         sections={[
           {
             title: "Farmer learning",

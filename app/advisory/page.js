@@ -18,6 +18,9 @@ export default function AdvisoryPage() {
         titleKey="advisoryTitle"
         descriptionKey="advisoryDescription"
         imageKey="advisory"
+        galleryKey="advisory"
+        galleryTitle="Good advice begins in the field."
+        galleryDescription="See the people, practices and landscapes behind practical agricultural guidance."
         sections={[
           {
             title: "Farm production",

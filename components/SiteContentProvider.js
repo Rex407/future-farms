@@ -32,6 +32,15 @@ export function SiteContentProvider({ children }) {
             ...DEFAULT_SITE_CONTENT,
             ...data.content,
             images: { ...DEFAULT_SITE_CONTENT.images, ...data.content.images },
+            galleries: Object.fromEntries(
+              Object.entries(DEFAULT_SITE_CONTENT.galleries).map(([key, defaultGallery]) => [
+                key,
+                defaultGallery.map((defaultImage, index) => ({
+                  ...defaultImage,
+                  ...(data.content.galleries?.[key]?.[index] || {}),
+                })),
+              ]),
+            ),
             copy: { ...DEFAULT_SITE_CONTENT.copy, ...data.content.copy },
             serviceDescriptions: {
               ...DEFAULT_SITE_CONTENT.serviceDescriptions,
